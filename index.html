@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 8 Biology Test</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#ececec;
+    padding:20px;
+}
+
+h1,h2,h3{
+    text-align:center;
+}
+
+.question{
+    background:white;
+    padding:18px;
+    margin:18px 0;
+    border-radius:12px;
+    box-shadow:0 0 6px gray;
+}
+
+.correct{
+    border:3px solid green;
+}
+
+.wrong{
+    border:3px solid red;
+}
+
+button{
+    display:block;
+    margin:30px auto;
+    padding:15px 35px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    background:#d62828;
+    color:white;
+    cursor:pointer;
+}
+
+#result{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+    font-size:22px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>ICSE Class 8 Biology</h1>
+<h2>Circulatory System</h2>
+<h3>70 Easy + Medium MCQs</h3>
+
+<form id="quizForm"></form>
+
+<button type="button" onclick="submitQuiz()">Submit Test</button>
+
+<div id="result"></div>
+
+<script>
+
+const questions = [
+
+{
+q:"1. The circulatory system helps in:",
+o:["Digestion","Transportation","Breathing","Excretion"],
+a:"Transportation"
+},
+
+{
+q:"2. The human heart has:",
+o:["2 chambers","3 chambers","4 chambers","5 chambers"],
+a:"4 chambers"
+},
+
+{
+q:"3. The upper chambers of heart are called:",
+o:["Ventricles","Auricles","Valves","Arteries"],
+a:"Auricles"
+},
+
+{
+q:"4. The lower chambers are called:",
+o:["Auricles","Veins","Ventricles","Capillaries"],
+a:"Ventricles"
+},
+
+{
+q:"5. The heart is located in the:",
+o:["Right side","Left side","Centre slightly left","Back"],
+a:"Centre slightly left"
+},
+
+{
+q:"6. The red colour of blood is due to:",
+o:["Platelets","Plasma","Haemoglobin","Water"],
+a:"Haemoglobin"
+},
+
+{
+q:"7. Blood carries oxygen using:",
+o:["WBC","RBC","Platelets","Plasma"],
+a:"RBC"
+},
+
+{
+q:"8. Blood vessels carrying blood away from heart are:",
+o:["Veins","Capillaries","Arteries","Nerves"],
+a:"Arteries"
+},
+
+{
+q:"9. Veins carry blood:",
+o:["Away from heart","Towards heart","Only oxygen","Only food"],
+a:"Towards heart"
+},
+
+{
+q:"10. Smallest blood vessels are:",
+o:["Veins","Arteries","Capillaries","Valves"],
+a:"Capillaries"
+},
+
+{
+q:"11. Exchange of gases occurs in:",
+o:["Heart","Veins","Capillaries","Arteries"],
+a:"Capillaries"
+},
+
+{
+q:"12. Blood is a type of:",
+o:["Cell","Tissue","Organ","Muscle"],
+a:"Tissue"
+},
+
+{
+q:"13. White blood cells help in:",
+o:["Digestion","Fighting germs","Blood clotting","Transporting oxygen"],
+a:"Fighting germs"
+},
+
+{
+q:"14. Platelets help in:",
+o:["Respiration","Blood clotting","Digestion","Transport"],
+a:"Blood clotting"
+},
+
+{
+q:"15. The liquid part of blood is called:",
+o:["RBC","WBC","Platelets","Plasma"],
+a:"Plasma"
+},
+
+{
+q:"16. Normal pulse rate is about:",
+o:["40/min","72/min","100/min","120/min"],
+a:"72/min"
+},
+
+{
+q:"17. The pumping organ of body is:",
+o:["Kidney","Liver","Heart","Lungs"],
+a:"Heart"
+},
+
+{
+q:"18. The sound lub-dub is produced by:",
+o:["Lungs","Valves","Veins","Food"],
+a:"Valves"
+},
+
+{
+q:"19. Instrument used to hear heartbeat:",
+o:["Thermometer","Barometer","Stethoscope","Microscope"],
+a:"Stethoscope"
+},
+
+{
+q:"20. Arteries have:",
+o:["Thin walls","Valves","Thick elastic walls","No muscles"],
+a:"Thick elastic walls"
+},
+
+{
+q:"21. Veins contain:",
+o:["Valves","Auricles","Haemoglobin","Platelets"],
+a:"Valves"
+},
+
+{
+q:"22. The largest artery is:",
+o:["Pulmonary artery","Aorta","Capillary","Vena cava"],
+a:"Aorta"
+},
+
+{
+q:"23. The vein carrying oxygenated blood is:",
+o:["Pulmonary vein","Pulmonary artery","Aorta","Capillary"],
+a:"Pulmonary vein"
+},
+
+{
+q:"24. Blood pressure is measured by:",
+o:["Thermometer","Ammeter","Sphygmomanometer","Hydrometer"],
+a:"Sphygmomanometer"
+},
+
+{
+q:"25. Normal blood pressure is about:",
+o:["120/80","80/120","100/20","60/60"],
+a:"120/80"
+},
+
+{
+q:"26. Double circulation means blood passes heart:",
+o:["Once","Twice","Three times","Four times"],
+a:"Twice"
+},
+
+{
+q:"27. The right side of heart contains:",
+o:["Oxygenated blood","Deoxygenated blood","Pure blood","Food"],
+a:"Deoxygenated blood"
+},
+
+{
+q:"28. The left side of heart contains:",
+o:["Deoxygenated blood","Oxygenated blood","Plasma","Platelets"],
+a:"Oxygenated blood"
+},
+
+{
+q:"29. The pulmonary artery carries:",
+o:["Oxygenated blood","Deoxygenated blood","Food","Plasma"],
+a:"Deoxygenated blood"
+},
+
+{
+q:"30. Which chamber pumps blood to lungs?",
+o:["Left ventricle","Right ventricle","Left auricle","Right auricle"],
+a:"Right ventricle"
+},
+
+{
+q:"31. Which chamber pumps blood to body?",
+o:["Left ventricle","Right ventricle","Right auricle","Capillary"],
+a:"Left ventricle"
+},
+
+{
+q:"32. Pulse is caused due to:",
+o:["Heartbeat","Digestion","Breathing","Eating"],
+a:"Heartbeat"
+},
+
+{
+q:"33. Blood circulation was discovered by:",
+o:["Darwin","Harvey","Newton","Pasteur"],
+a:"Harvey"
+},
+
+{
+q:"34. Blood group was discovered by:",
+o:["Landsteiner","Harvey","Newton","Edison"],
+a:"Landsteiner"
+},
+
+{
+q:"35. Universal donor blood group is:",
+o:["A","B","AB","O"],
+a:"O"
+},
+
+{
+q:"36. Universal recipient blood group is:",
+o:["A","B","AB","O"],
+a:"AB"
+},
+
+{
+q:"37. RBC are formed in:",
+o:["Heart","Bone marrow","Lungs","Kidney"],
+a:"Bone marrow"
+},
+
+{
+q:"38. RBC are also called:",
+o:["Leucocytes","Erythrocytes","Thrombocytes","Nephrons"],
+a:"Erythrocytes"
+},
+
+{
+q:"39. WBC are also called:",
+o:["Erythrocytes","Leucocytes","Platelets","Plasma"],
+a:"Leucocytes"
+},
+
+{
+q:"40. Platelets are also called:",
+o:["Thrombocytes","Leucocytes","RBC","Neurons"],
+a:"Thrombocytes"
+},
+
+{
+q:"41. Which blood vessel has highest pressure?",
+o:["Vein","Capillary","Artery","Venule"],
+a:"Artery"
+},
+
+{
+q:"42. Which vessel has thinnest walls?",
+o:["Artery","Vein","Capillary","Aorta"],
+a:"Capillary"
+},
+
+{
+q:"43. Capillaries connect:",
+o:["Heart and lungs","Arteries and veins","Auricles and ventricles","Kidneys and lungs"],
+a:"Arteries and veins"
+},
+
+{
+q:"44. The study of heart is called:",
+o:["Biology","Cardiology","Geology","Zoology"],
+a:"Cardiology"
+},
+
+{
+q:"45. The heart is approximately the size of:",
+o:["Palm","Football","Fist","Head"],
+a:"Fist"
+},
+
+{
+q:"46. Blood transports:",
+o:["Food","Oxygen","Hormones","All of these"],
+a:"All of these"
+},
+
+{
+q:"47. The heart is protected by:",
+o:["Pleura","Pericardium","Ribs only","Skin"],
+a:"Pericardium"
+},
+
+{
+q:"48. Which side of heart is stronger?",
+o:["Right side","Left side","Both equal","None"],
+a:"Left side"
+},
+
+{
+q:"49. Which blood component destroys germs?",
+o:["RBC","WBC","Platelets","Plasma"],
+a:"WBC"
+},
+
+{
+q:"50. Which vitamin helps in blood clotting?",
+o:["Vitamin A","Vitamin B","Vitamin K","Vitamin D"],
+a:"Vitamin K"
+},
+
+{
+q:"51. Blood carries digested food from:",
+o:["Lungs","Heart","Small intestine","Kidney"],
+a:"Small intestine"
+},
+
+{
+q:"52. Which chamber receives oxygenated blood from lungs?",
+o:["Left auricle","Right auricle","Left ventricle","Right ventricle"],
+a:"Left auricle"
+},
+
+{
+q:"53. Which chamber receives deoxygenated blood from body?",
+o:["Left auricle","Right auricle","Left ventricle","Right ventricle"],
+a:"Right auricle"
+},
+
+{
+q:"54. Blood clotting prevents:",
+o:["Respiration","Excess bleeding","Digestion","Excretion"],
+a:"Excess bleeding"
+},
+
+{
+q:"55. Which vessel carries blood from heart to lungs?",
+o:["Pulmonary artery","Pulmonary vein","Aorta","Vena cava"],
+a:"Pulmonary artery"
+},
+
+{
+q:"56. Which vessel carries blood from body to heart?",
+o:["Aorta","Pulmonary artery","Vena cava","Capillary"],
+a:"Vena cava"
+},
+
+{
+q:"57. Which vessel carries oxygen-rich blood to body?",
+o:["Pulmonary artery","Capillary","Aorta","Vena cava"],
+a:"Aorta"
+},
+
+{
+q:"58. The heartbeat is controlled by:",
+o:["Brain","Pacemaker","Kidney","Liver"],
+a:"Pacemaker"
+},
+
+{
+q:"59. Heartbeat of children is usually:",
+o:["Slower","Faster","Zero","Same"],
+a:"Faster"
+},
+
+{
+q:"60. Blood group AB can receive blood from:",
+o:["A only","B only","O only","All groups"],
+a:"All groups"
+},
+
+{
+q:"61. Blood group O can donate blood to:",
+o:["A only","B only","AB only","All groups"],
+a:"All groups"
+},
+
+{
+q:"62. Which organ purifies blood?",
+o:["Heart","Kidney","Lungs","Stomach"],
+a:"Kidney"
+},
+
+{
+q:"63. Which blood vessel does NOT have valves?",
+o:["Veins","Arteries","Venules","Capillaries"],
+a:"Arteries"
+},
+
+{
+q:"64. The rhythmic contraction and relaxation of heart is called:",
+o:["Respiration","Heartbeat","Pulse","Digestion"],
+a:"Heartbeat"
+},
+
+{
+q:"65. The pulmonary vein carries:",
+o:["Deoxygenated blood","Oxygenated blood","Food","Hormones"],
+a:"Oxygenated blood"
+},
+
+{
+q:"66. The main function of RBC is:",
+o:["Fight germs","Clot blood","Carry oxygen","Digest food"],
+a:"Carry oxygen"
+},
+
+{
+q:"67. The fluid medium of blood is:",
+o:["Platelets","Plasma","WBC","RBC"],
+a:"Plasma"
+},
+
+{
+q:"68. Which blood cells have nucleus?",
+o:["RBC only","WBC","Platelets","None"],
+a:"WBC"
+},
+
+{
+q:"69. Blood circulation helps maintain:",
+o:["Body temperature","Transport","Protection","All of these"],
+a:"All of these"
+},
+
+{
+q:"70. The study of blood is called:",
+o:["Cardiology","Haematology","Geology","Neurology"],
+a:"Haematology"
+}
+
+];
+
+const form=document.getElementById("quizForm");
+
+questions.forEach((item,index)=>{
+
+let div=document.createElement("div");
+div.className="question";
+div.id="q"+index;
+
+let html=`<p><b>${item.q}</b></p>`;
+
+item.o.forEach(option=>{
+
+html += `
+<label>
+<input type="radio" name="q${index}" value="${option}">
+${option}
+</label><br>
+`;
+
+});
+
+div.innerHTML=html;
+form.appendChild(div);
+
+});
+
+function submitQuiz(){
+
+let score=0;
+
+questions.forEach((item,index)=>{
+
+let selected=document.querySelector(`input[name="q${index}"]:checked`);
+let box=document.getElementById("q"+index);
+
+box.classList.remove("correct","wrong");
+
+if(selected){
+
+if(selected.value===item.a){
+
+score++;
+box.classList.add("correct");
+
+}
+else{
+
+box.classList.add("wrong");
+
+}
+
+}
+else{
+
+box.classList.add("wrong");
+
+}
+
+});
+
+let percentage=((score/70)*100).toFixed(2);
+
+document.getElementById("result").innerHTML=`
+<h2>Result</h2>
+<p><b>Total Marks:</b> ${score}/70</p>
+<p><b>Percentage:</b> ${percentage}%</p>
+<p>🟢 Green = Correct | 🔴 Red = Wrong</p>
+`;
+
+window.scrollTo(0,document.body.scrollHeight);
+
+}
+
+</script>
+
+</body>
+</html>
